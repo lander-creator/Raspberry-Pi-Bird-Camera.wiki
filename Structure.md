@@ -22,3 +22,6 @@ The hardware installation consists of:
 
 ## placing the external storage
 
+
+
+[sources](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/used-sources)
