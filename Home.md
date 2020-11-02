@@ -4,6 +4,7 @@ The purpose of the bird box camera is to film the behavior of the birds. This is
 ## Components
 
 * Raspberry Pi 4b with Raspberry Pi OS (previously called Raspbian)
+* A 16GB or larger microSD card.
 * Pi NoIR Camera V2
 * hc-sr501 pir motion sensor
 * off grid solar system:
