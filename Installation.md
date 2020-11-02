@@ -1,16 +1,85 @@
 # Program
+The python program is written in such a way that when the program is started, the usb stick will be mounted. Then the program runs and waits for an input from the PIR sensor. If there is an input, the camera will record in videos of 5 minutes each. If there is no movement, the camera will stop immediately. After the video is made in H264 format, it is automatically converted to mp4 format and is saved with a timestamp in the title so you can easily see when the video was taken.
+
 # File sharing
-#Wifi network
+we use file sharing and owncloud because you can easily view and download your videos via your hotspot. You can also add other users and choose who can and may serve what with the videos
+
+# Wifi network
+By using a WiFi hotspot, you can easily connect multiple devices to the raspberry Pi
+
 # Script
 To install the software you can choose either the "Noob way" or a step by step instruction.
 The "Noob" way uses a bash script that automatically installs all remaining software. For example, you only have to make a few minor adjustments yourself via the command line (putty or Terminal).
 With the step by step instructions you will have to execute all commands yourself.
 ## Getting Started
-What do you choose?
+## Step 1: Install Raspberry Pi OS on sd card
+To flash the downloaded image onto your SD card we're going use Etcher, a simple, cross-platform SD card writer and validator. Once you have Etcher installed, start it up. To give Etcher access to your SD card, your system may prompt you to grant administrative privileges.
+
+To create a bootable balenaOS SD card, follow these steps:
+
+1. Click Select image and find your Raspberry Pi OS image file.
+2. If you haven't already done so, insert your SD card into your computer. Etcher will automatically detect it. If you have more than one SD card inserted, you will need to select the appropriate one.
+3. Click the Flash! button.
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/etcher.gif">
+
+Etcher will prepare a bootable SD card and validate that it was flashed correctly. This can take roughly 3 or more minutes, depending on the quality of your SD card. You'll receive a notification when it completes, and Etcher will safely eject the SD card for you.
+
+**Note:** You can burn several SD cards with the same image file, and all the devices will boot and provision into your application's fleet. You can also disable the auto-ejecting or validation steps from the Etcher settings panel.
+
+Insert the SD card into your Raspberry Pi 4 and connect the ethernet cable if necessary. Now power up the Raspberry Pi 4 by inserting the USB-C cable.
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/insert-sd.gif">
+## Step 2: Start Raspberry Pi
+Plug the power supply into a socket and connect it to your Raspberry Pi’s power port.
+You should see a red LED light up on the Raspberry Pi, which indicates that Raspberry Pi is connected to power. As it starts up (this is also called booting), you will see raspberries appear in the top left-hand corner of your screen.
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/raspberries.png">
+
+After a few seconds the Raspberry Pi OS desktop will appear.
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/pi-desktop.png">
+
+When you start your Raspberry Pi for the first time, the Welcome to Raspberry Pi application will pop up and guide you through the initial setup.
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz.png">
+
+Click on Next to start the setup.
+
+Set your Country, Language, and Timezone, then click on Next again.
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz2.PNG">
+
+Enter a new password for your Raspberry Pi and click on Next.
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz3.PNG">
+
+Connect to your wireless network by selecting its name, entering the password, and clicking on Next.
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz4.PNG">
+
+**Note:** If your model of Raspberry Pi doesn’t have wireless connectivity, you won’t see this screen.
+
+**Note:** Wait until the wireless connection icon appears and the correct time is shown before trying to update the software.
+
+Click on Next, and let the wizard check for updates to Raspberry Pi OS and install them (this might take a little while).
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz6.PNG">
+
+Click on Restart to finish the setup.
+**Note:** You will only need to reboot if that’s necessary to complete an update.
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/piwiz7b.png">
+When the pi is restarted, go to the main menu and open the Raspberry Pi Configuration tool.
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/pi-configuration-menu.png">
+
+Select the Interfaces tab and ensure that everything is enabled except remote GPIO:
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/pi-configuration-interfaces-annotated.png">
+
+
+## What do you choose?
+Now that your Raspberry pi has been set up, you can choose how you will install the software.
 * [Instructions Noob way](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/_new#instructions-noob-way)
 * [Step by step instructions](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/_new#step-by-step-instructions)
 
 ## Step by step instructions
+Open the Raspberry Pi Terminal or use Putty. [SSH using Windows](https://www.raspberrypi.org/documentation/remote-access/ssh/windows.md)
 ## Step 1: update & upgrade
 ```console
 sudo apt-get update
@@ -59,20 +128,71 @@ cd /var/www/html
 sudo rm index.html
 sudo chown -R www-data:www-data /var/www/
 ```
-## Step 4: download & unzip owncloud
+## Step 4: Write the python program
 ```console
-sudo wget https://download.owncloud.org/community/owncloud-complete-20200731.zip
-sudo mv owncloud-complete-20200731.zip /var/www/html
-cd /var/www/html
-sudo unzip -q owncloud-complete-20200731.zip
-echo "*** unzip goed"
-sudo mkdir owncloud
-cd owncloud
-sudo mkdir data
-sudo chown www-data:www-data /var/www/html/owncloud/data
-sudo chmod 750 /var/www/html/owncloud/data
+cd
+nano camera_PIR_mp4.py
 ```
-## Step 4: autostart the python program
+and copy/paste the program
+```console
+from gpiozero import MotionSensor
+from picamera import PiCamera
+from time import sleep
+import datetime
+import os
+
+pir = MotionSensor(4)
+camera = PiCamera()
+recording = 0
+vervolg = 0
+teller = 0
+h264_video = ".h264"
+mp4_video = ".mp4"
+
+# mount  USB
+os.system("sudo mount /dev/sda1 /mnt/USBdrive")
+os.system("sudo mount /dev/sda /mnt/USBdrive")
+print("mounted")
+sleep(3)
+
+while True:
+	while pir.motion_detected == True:
+		if recording == 0:
+			print( "Motion detected!")
+			timestamp = datetime.datetime.now().strftime('%Y%m%d%H%M%S')
+			camera.start_recording("/mnt/USBdrive/video" + "_" + timestamp + "_" + format(vervolg) + ".h264")
+			recording = 1
+			print( "  video" + "_" + timestamp + "_" + format(vervolg) + ".h264")
+			sleep(1)
+
+		if recording == 1:
+			sleep(1)
+			teller = teller + 1
+			print(teller)
+		if teller >= 5 and recording == 1:
+			camera.stop_recording()
+			print("stop recording")
+			os.system("MP4Box -add " + "/mnt/USBdrive/video" +  "_" + timestamp + "_" + format(vervolg) + ".h264" + " " +  "/mnt/USBdrive/video" + "_" + timestamp + "_" + format(vervolg) + mp4_video)
+			os.system("rm " + "/mnt/USBdrive/video" +  "_" + timestamp + "_" + format(vervolg) + h264_video)
+			footage = "/mnt/USBdrive/video" + "_" + timestamp + "_" + format(vervolg) + mp4_video
+			vervolg += 1
+			camera.start_recording("/mnt/USBdrive/video" + "_" + timestamp + "_" + format(vervolg) + ".h264")
+			print("start rec")
+			teller = 0
+
+	if pir.motion_detected == False and recording == 1:
+		print("geen detectie")
+		camera.stop_recording()
+		os.system("MP4Box -add " + "/mnt/USBdrive/video" + "_" + timestamp + "_" + format(vervolg) + ".h264" + " " +  "/mnt/USBdrive/video" + "_" + timestamp + "_" + format(vervolg) + mp4_video)
+		os.system("rm " + "/mnt/USBdrive/video" + "_" + timestamp + "_" + format(vervolg) + h264_video)
+		footage = "/mnt/USBdrive/video" + "_" + timestamp + "_" + format(vervolg) + mp4_video
+		recording = 0
+		teller = 0
+		vervolg = 0
+```
+save and exit she program
+
+## Step 5: autostart the python program
 ```console
 sudo nano /lib/systemd/system/startcamera.service
 ```
@@ -103,6 +223,103 @@ Now the unit file has been defined we can tell systemd to start it during the bo
 sudo systemctl daemon-reload
 sudo systemctl enable startcamera.service
 ```
+Make the log file
+```console
+cd
+nano camera_PIR_mp4.log
+```
+save the empty file and exit.
+
+## Step 6: download & unzip owncloud
+```console
+sudo wget https://download.owncloud.org/community/owncloud-complete-20200731.zip
+sudo mv owncloud-complete-20200731.zip /var/www/html
+cd /var/www/html
+sudo unzip -q owncloud-complete-20200731.zip
+echo "*** unzip goed"
+sudo mkdir owncloud
+cd owncloud
+sudo mkdir data
+sudo chown www-data:www-data /var/www/html/owncloud/data
+sudo chmod 750 /var/www/html/owncloud/data
+```
+## Step7: install the wifi hotspot (Pi-Ap)
+To install the hotspot you need to copy this git repositry.
+```console
+https://github.com/f1linux/pi-ap/wiki
+```
+Change working path to:
+```console
+cd pi-ap
+```
+because we need a hotspot without internet we need to edit the install.sh file a bit.
+```console
+sudo nano install.sh
+```
+edit eth0 to wlan0
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/install-sh.png">
+
+save and exit
+
+Edit default values in "variables.sh" file. Although pi-ap will probably "just-work" without changing anything (assuming you're not using same subnet as the Pi's 192.168.0.0/28 used to assign AP clients IPs). I really suggest you change at least the SSID & APWPASSWD variables:
+```console
+sudo nano variables.sh
+```
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/SSID%26PASS.png">
+save and exit
+
+now install the hotspot
+```console
+cd /birdCam/pi-ap
+# Set execute permission on your script
+$ sudo chmod 755 install.sh
+
+# To run your script, enter:
+$ sudo ./install.sh
+```
+
+Press enter to make the hotspot.
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/enter.png">
+
+When the script is done the Rpi will reboot
+
+## Step 8: setup of Owncloud
+
+Now search for available WiFi networks and connect to the Raspberry Pi (default SSID: Rpi-WiFi, password: 123456789)
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/wifi.png">
+
+
+Go to 192.168.0.1/owncloud, choose your username, passwordand database = SQLite and press finish setup
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloud.png">
+
+
+Go back to terminal:
+```console
+# edit the config.php file
+$ cd /var/www/html/owncloud/config
+$ sudo nano config.php
+
+# add this line above 'installed => true:
+$ 'files_external_allow_create_new_local' => 'true',
+# save and exit the file
+```
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloudconfig.png">
+
+go back to the owncloud website
+
+go to settings and select storagelimit
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloudlocal.png">
+
+now you can add a local storage device.
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloudlocal2.png">
+
+
+You're done!
+
+
 
 ## Instructions Noob way
 ## Step 1
@@ -126,7 +343,7 @@ $ sudo nano variables.sh
 ```
 edit line 31 & 33 
 When changed do: ctrl + x, Y and enter
-<img src="/images/SSID&PASS.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/SSID&PASS.png">
 
 ```console
 # go back to home 
@@ -148,10 +365,10 @@ $ sudo ./install.sh
 ```
 The script will install all programs and libraries
 
-<img src="/images/Samba.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/Samba.png">
 
 You need to select yes by the blue screen end press enter to make the hotspot.
-<img src="/images/enter.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/enter.png">
 
 When the script is done the Rpi will reboot
 
@@ -159,12 +376,12 @@ When the script is done the Rpi will reboot
 
 Now search for available WiFi networks and connect to the Raspberry Pi (default SSID: Rpi-WiFi, password: 123456789)
 
-<img src="/images/wifi.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/wifi.png">
 
 ## Step 5
 Go to 192.168.0.1/owncloud, choose your username, passwordand database = SQLite and press finish setup
 
-<img src="/images/owncloud.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloud.png">
 
 ## Step 6
 Go back to terminal:
@@ -177,15 +394,15 @@ $ sudo nano config.php
 $ 'files_external_allow_create_new_local' => 'true',
 # save and exit the file
 ```
-<img src="/images/owncloudconfig.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloudconfig.png">
 
 go back to the owncloud website
 
 go to settings and select storagelimit
-<img src="/images/owncloudlocal.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloudlocal.png">
 
 now you can add a local storage device.
-<img src="/images/owncloudlocal2.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloudlocal2.png">
 
 ## Step 7
 You're done!
