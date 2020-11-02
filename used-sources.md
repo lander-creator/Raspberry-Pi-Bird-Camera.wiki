@@ -4,6 +4,7 @@
 * https://projects.raspberrypi.org/en/projects/parent-detector
 * https://www.balena.io/docs/learn/getting-started/raspberrypi4-64/python/
 * https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up
+* https://github.com/f1linux/pi-ap/wiki
 ## buy links
 * https://www.amazon.com/Controller-Battery-Intelligent-Regulator-Adjustable/dp/B072MMDY4F
 * https://www.amazon.com/Newpowa-Solar-Polycrystalline-Module-System/dp/B0159PHIXW/ref=sr_1_1?dchild=1&fst=as%3Aoff&qid=1602755493&refinements=p_n
