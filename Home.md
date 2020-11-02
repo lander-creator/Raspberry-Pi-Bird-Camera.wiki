@@ -14,12 +14,20 @@ The purpose of the bird box camera is to film the behavior of the birds. This is
   * USB Type-C to USB-A 2.0 Male Cable
 
 ## Structure
+The hardware installation consists of:
+- installing the camera module
+- connect the PIR sensor
+- placing the external storage
 
+[Click here to go to Structure](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Structure)
 # Installation
 ## Program
+The program start the camera and records when the bird is in the nest box. The recording is always 5 minutes of video. If The bird is still in the nest box after those 5 minutes, he films again for 5 minutes. When the bird leaves the nest box, recording stops immediately. The images are stored on an external storage.
 
+[Click here to go to program](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Program)
 ## File sharing
-
+[Click here to go to File sharing](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#file-sharing)
 ## Wifi network
-
+[Click here to go to Wifi network](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation/_edit#wifi-network)
 ## Script
+[Click here to go to Script](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#script)
