@@ -2,6 +2,7 @@
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/raspberry.png" width="300">
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/raspbian.png" width="400">
 
+The raspberry pi is the heart of the project. The various applications and scripts run on this and all hardware is connected to it, 
 Raspberry Pi OS (previously called Raspbian) is used for the operating system of the Raspberry Pi.
 
 ## Specifications
@@ -20,15 +21,17 @@ Raspberry Pi OS (previously called Raspbian) is used for the operating system of
 * H.265 (4kp60 decode), H264 (1080p60 decode, 1080p30 encode)
 * OpenGL ES 3.0 graphics
 * Micro-SD card slot for loading operating system and data storage
-* 5V DC via USB-C connector (minimum 3A*)
-* 5V DC via GPIO header (minimum 3A*)
+* 5V DC via USB-C connector
+* 5V DC via GPIO header
 * Power over Ethernet (PoE) enabled (requires separate PoE HAT)
 * Operating temperature: 0 – 50 degrees C ambient
 
 ## Pi NoIR Camera V2
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/cameranoir.png" width="500">
 
-The Raspberry Pi NoIR Camera v2 is the official “night vision” camera board released by the Raspberry Pi Foundation.
-The Raspberry Pi NoIR Camera Module v2 is a high quality 8 megapixel Sony IMX219 image sensor custom designed add-on board for the Raspberry Pi, featuring a fixed focus lens.
+The NoIR Camera has no infrared filter on the lens, making it perfect for infrared photography and taking photos and videos in low light. This makes it very suitable in the birdhouse.
+
+### Features
 * Fixed focus lens on-board
 * 8 megapixel native resolution sensor-capable of 3280 x 2464 pixel static images
 * Supports 1080p30, 720p60 and 640x480p90 video
@@ -38,9 +41,58 @@ The Raspberry Pi NoIR Camera Module v2 is a high quality 8 megapixel Sony IMX219
 * Camera v2 is supported in the latest version of Raspbian, Raspberry Pi's preferred operating system
 
 ## hc-sr501 pir motion sensor
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/PIR.jpg" width="300">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/settingPIR.png" width="300">
 
-* off grid solar system:
+The HC-SR501 is used to detect if there is a bird in the bird box.
+### Features
+* Automatic infrared detection (LHI778 probe design)
+* Output goes high when objects enter the sensing range, and automatically returns to low when object leaves
+* Optional photosensitive control
+* Optional temperature compensation
+* Trigger mode jumper
+* L: Non-repeatable / delay mode: sensor goes low after the delay, regardless of the presence of the object.
+* H: Repeatable: sensor stays high as long as any object is detected during the delay time.
+* Wide operating voltage range
+* Micro-amp power
+* Output high signal: easy to achieve docking with the various types of circuit.
+* Infrared technology (LHI778 probe design)
+* high sensitivity | high reliability
+* widely used especially for battery-powered products.
+
+## off grid solar system:
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/solarpower.png" width="500">
+
+Operation: The 50W solar panel is designed to charge the battery (35Ah) in 4 hours.
+Due to the weather changes, the battery has been taken large enough to last for at least 2 days can supply the Raspberry pi with power.
+You can power the Raspberry pi with a USB cable directly from the Controller.
+### Calculation operating time (how much does the Pi consume, how much does the solar panel charge, ...
+Consumption Raspberry Pi 4b: 3.4W
+Operates 24 hours a day
+
+**Battery calculation**:
+3.4W x 24 hours = 81.6 Wh
+Because power (watts) = voltage (V) times current (A), you have a day with a 12 volt battery
+81.6 / 12 = 6.8 Ah required.
+On rainy days you should not imagine much of the energy delivered by the panels
+. And then the Raspberry pi runs almost entirely on the stored energy from the battery. Is there sun again,
+then the battery is recharged. You take a larger battery because a lead battery may never be completely discharged, but up to an average of a maximum of 50% you definitely need a battery of 15Ah (+- 6.8Ah x2).
+Because we sometimes don't have sun in a whole day, I choose to take a battery that can power the raspberry pi for 2 days long. So this will be 35 Ah.
+
+**Solar panel calculation**:
+Suppose there is 4 hours of sun every 2 days.
+capacity of the solar panel must be (2x 81.6 Wh) 163.2 / 4 = 40.8W.
+We adopt a 50W solar panel.
+
+### Features
   * Newpowa 50W Mono Solar Panel 50 Watts Monocrystalline
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/solarpannel.jpg" width="800">
+
   * Solar Charge Controller
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/solarcontroller.png" width="600">
+
   * Mighty Max Battery ML15-12 12V 15AH
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/battery.jpg" width="250">
+
   * USB Type-C to USB-A 2.0 Male Cable
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/usbcable.jpg" width="300">
