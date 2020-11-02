@@ -1,7 +1,9 @@
 # On this page you will find all sources used for this project.
 ## Tutorials
-* https://projects.raspberrypi.org/en/projects/getting-started-with-picamera/2
-
+* https://projects.raspberrypi.org/en/projects/getting-started-with-picamera
+* https://projects.raspberrypi.org/en/projects/parent-detector
+* https://www.balena.io/docs/learn/getting-started/raspberrypi4-64/python/
+* https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up
 ## buy links
 * https://www.amazon.com/Controller-Battery-Intelligent-Regulator-Adjustable/dp/B072MMDY4F
 * https://www.amazon.com/Newpowa-Solar-Polycrystalline-Module-System/dp/B0159PHIXW/ref=sr_1_1?dchild=1&fst=as%3Aoff&qid=1602755493&refinements=p_n
