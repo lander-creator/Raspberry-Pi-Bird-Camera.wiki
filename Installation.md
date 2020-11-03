@@ -244,17 +244,16 @@ sudo wget https://download.owncloud.org/community/owncloud-complete-20200731.zip
 sudo mv owncloud-complete-20200731.zip /var/www/html
 cd /var/www/html
 sudo unzip -q owncloud-complete-20200731.zip
-echo "*** unzip goed"
-sudo mkdir owncloud
 cd owncloud
 sudo mkdir data
 sudo chown www-data:www-data /var/www/html/owncloud/data
 sudo chmod 750 /var/www/html/owncloud/data
+cd
 ```
 ## Step7: install the wifi hotspot (Pi-Ap)
 To install the hotspot you need to copy this git repositry.
 ```console
-https://github.com/f1linux/pi-ap/wiki
+git clone https://github.com/f1linux/pi-ap
 ```
 Change working path to:
 ```console
@@ -279,12 +278,11 @@ save and exit
 
 now install the hotspot
 ```console
-cd /birdCam/pi-ap
-# Set execute permission on your script
-$ sudo chmod 755 install.sh
+cd /pi-ap
+sudo chmod 755 install.sh
 
 # To run your script, enter:
-$ sudo ./install.sh
+sudo ./install.sh
 ```
 
 Press enter to make the hotspot.
@@ -294,7 +292,7 @@ When the script is done the Rpi will reboot
 
 ## Step 8: setup of Owncloud
 
-Now search for available WiFi networks and connect to the Raspberry Pi (default SSID: Rpi-WiFi, password: 123456789)
+Now search for available WiFi networks and connect to the Raspberry Pi.
 
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/wifi.png">
 
@@ -307,11 +305,11 @@ Go to 192.168.0.1/owncloud, choose your username, passwordand database = SQLite 
 Go back to terminal:
 ```console
 # edit the config.php file
-$ cd /var/www/html/owncloud/config
-$ sudo nano config.php
+ cd /var/www/html/owncloud/config
+ sudo nano config.php
 
 # add this line above 'installed => true:
-$ 'files_external_allow_create_new_local' => 'true',
+ 'files_external_allow_create_new_local' => 'true',
 # save and exit the file
 ```
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloudconfig.png">
