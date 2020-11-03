@@ -6,4 +6,4 @@
   * [Wifi network](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation/_edit#wifi-network)
   * [Script](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#script)
     * [Getting Started](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#getting-started)
-    * [Stap by step or by Script?](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#what-do-you-choose)
+    * [Step by step or by Script?](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#what-do-you-choose)
