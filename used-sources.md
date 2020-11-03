@@ -6,6 +6,8 @@
 * https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up
 * https://github.com/f1linux/pi-ap/wiki
 ## buy links
+* https://www.amazon.com/Raspberry-Model-2019-Quad-Bluetooth/dp/B07TC2BK1X/ref=sr_1_3?crid=2G5CG9VE9E0TO&dchild=1&keywords=raspberry+pi+4+4gb&qid=1604402574&sprefix=raspberry+pi+4+4%2Caps%2C248&sr=8-3
+* https://www.amazon.com/RPi-NoIR-Camera-V2-Raspberry/dp/B07P7GBJTK/ref=sr_1_16?crid=303YCVAFRCUK0&dchild=1&keywords=raspberry+pi+camera+module+v2&qid=1604402633&sprefix=raspberry+pi+camera+mo%2Caps%2C239&sr=8-16
 * https://www.amazon.com/Controller-Battery-Intelligent-Regulator-Adjustable/dp/B072MMDY4F
 * https://www.amazon.com/Newpowa-Solar-Polycrystalline-Module-System/dp/B0159PHIXW/ref=sr_1_1?dchild=1&fst=as%3Aoff&qid=1602755493&refinements=p_n
 * https://www.amazon.com/ML35-12-Battery-Mighty-Brand-Product/dp/B00K8V2VD0/ref=sr_1_2?dchild=1&fst=as%3Aoff&qid=1602761936&refinements=p
