@@ -28,6 +28,7 @@ Etcher will prepare a bootable SD card and validate that it was flashed correctl
 **Note:** You can burn several SD cards with the same image file, and all the devices will boot and provision into your application's fleet. You can also disable the auto-ejecting or validation steps from the Etcher settings panel.
 
 Insert the SD card into your Raspberry Pi 4 and connect the ethernet cable if necessary. Now power up the Raspberry Pi 4 by inserting the USB-C cable.
+
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/insert-sd.gif">
 
 ## Step 2: Start Raspberry Pi
@@ -77,7 +78,7 @@ When the pi is restarted, go to the main menu and open the Raspberry Pi Configur
 
 Select the Interfaces tab and ensure that everything is enabled except remote GPIO:
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/pi-configuration-interfaces-annotated.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/pi-configuration-interfaces-annotated1.png">
 
 
 ## What do you choose?
