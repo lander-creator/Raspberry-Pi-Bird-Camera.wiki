@@ -26,8 +26,14 @@ The program start the camera and records when the bird is in the nest box. The r
 
 [Click here to go to program](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Program)
 ## File sharing
+we use file sharing and owncloud because you can easily view and download your videos via your hotspot. You can also add other users and choose who can and may serve what with the videos
+
 [Click here to go to File sharing](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#file-sharing)
 ## Wifi network
+By using a WiFi hotspot, you can easily connect multiple devices to the raspberry Pi
+
 [Click here to go to Wifi network](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation/_edit#wifi-network)
 ## Script
+To install the software you can choose either the "Noob way" or a step by step instruction. The "Noob" way uses a bash script that automatically installs all remaining software. For example, you only have to make a few minor adjustments yourself via the command line (putty or Terminal). With the step by step instructions you will have to execute all commands yourself.
+
 [Click here to go to Script](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#script)
