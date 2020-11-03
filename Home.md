@@ -25,7 +25,7 @@ The hardware installation consists of:
 ## Program
 The program start the camera and records when the bird is in the nest box. The recording is always 5 minutes of video. If The bird is still in the nest box after those 5 minutes, he films again for 5 minutes. When the bird leaves the nest box, recording stops immediately. The images are stored on an external storage.
 
-[Click here to go to program](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Program)
+[Click here to go to program](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#program)
 ## File sharing
 we use file sharing and owncloud because you can easily view and download your videos via your hotspot. You can also add other users and choose who can and may serve what with the videos
 
