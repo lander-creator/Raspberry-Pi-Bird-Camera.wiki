@@ -13,6 +13,7 @@ The purpose of the bird box camera is to film the behavior of the birds. This is
   * Mighty Max Battery ML15-12 12V 15AH
   * USB Type-C to USB-A 2.0 Male Cable
 
+[More information about the components](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Components)
 ## Structure
 The hardware installation consists of:
 - installing the camera module
