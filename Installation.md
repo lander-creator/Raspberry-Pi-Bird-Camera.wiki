@@ -90,7 +90,7 @@ Etcher will prepare a bootable SD card and validate that it was flashed correctl
 
 **Note:** You can burn several SD cards with the same image file, and all the devices will boot and provision into your application's fleet. You can also disable the auto-ejecting or validation steps from the Etcher settings panel.
 
-Insert the SD card into your Raspberry Pi 4 and connect the ethernet cable if necessary. Now power up the Raspberry Pi 4 by inserting the USB-C cable.
+Insert the SD card into your Raspberry Pi 4. Now power up the Raspberry Pi 4 by inserting the USB-C cable.
 
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/insert-sd.gif">
 
@@ -146,8 +146,8 @@ Select the Interfaces tab and ensure that everything is enabled except remote GP
 
 ## What do you choose?
 Now that your Raspberry pi has been set up, you can choose how you will install the software.
-* [Instructions Noob way](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/_new#instructions-noob-way)
-* [Step by step instructions](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/_new#step-by-step-instructions)
+* [Instructions Noob way](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#instructions-noob-way)
+* [Step by step instructions](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#step-by-step-instructions)
 
 ## Step by step instructions
 Open the Raspberry Pi Terminal or use Putty. [SSH using Windows](https://www.raspberrypi.org/documentation/remote-access/ssh/windows.md)
