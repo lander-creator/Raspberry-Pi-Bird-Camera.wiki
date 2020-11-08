@@ -17,7 +17,7 @@ The hardware installation consists of:
 7.Go to the main menu and open the Raspberry Pi Configuration tool.
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/.png">
 ## connect the PIR sensor
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/pirconnection.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/raspberry-pi-motion-sensor-circuit.png">
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/settingPIR.png" width="300">
 
 ## placing the external storage
