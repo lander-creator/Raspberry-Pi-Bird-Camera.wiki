@@ -10,7 +10,7 @@ from time import sleep
 import datetime
 import os
 
-pir = MotionSensor(4)
+pir = MotionSensor(17)
 camera = PiCamera()
 recording = 0
 vervolg = 0
@@ -212,7 +212,7 @@ from time import sleep
 import datetime
 import os
 
-pir = MotionSensor(4)
+pir = MotionSensor(17)
 camera = PiCamera()
 recording = 0
 vervolg = 0
@@ -261,7 +261,7 @@ while True:
 		teller = 0
 		vervolg = 0
 ```
-save and exit she program
+save and exit the program
 
 ## Step 5: autostart the python program
 ```console
