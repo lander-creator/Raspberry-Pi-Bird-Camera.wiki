@@ -59,6 +59,17 @@ The HC-SR501 is used to detect if there is a bird in the bird box.
 * Infrared technology (LHI778 probe design)
 * high sensitivity | high reliability
 * widely used especially for battery-powered products.
+## ds18b20 temperature sensor
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/download.jpg" width="500">
+
+### Features
+* Usable temperature range: -55 to 125°C (-67°F to +257°F)
+* 9 to 12 bit selectable resolution
+* Uses 1-Wire interface- requires only one digital pin for communication
+* Unique 64 bit ID burned into chip
+* Multiple sensors can share one pin
+* ±0.5°C Accuracy from -10°C to +85°C
+* Usable with 3.0V to 5.5V power/data
 
 ## off grid solar system:
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/solarpower.png" width="500">
