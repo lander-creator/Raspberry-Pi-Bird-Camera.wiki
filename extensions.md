@@ -12,7 +12,7 @@ sqlite3 templog.db
 
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/sql1.png">
 
-## CREATE YOU FIRST TABLE
+## CREATE YOUR FIRST TABLE
 Create a table with the following commands
 ```console
 dsreading(id integer primary key autoincrement, temperature numeric, currentdate date, currenttime time, device text);
@@ -238,7 +238,15 @@ sudo systemctl restart apache2
 ```
 Now surf to the ipadres of your raspberry and you see your values.
 
-Python program
+## automate the sensor reading
+To automatically read the values ​​and put them in a database I have written a python script.
+
+Edit the sql.py.
+```console
+cd
+nano sql.py
+```
+and edit to this:
 ```console
 import sqlite3
 import os
@@ -297,7 +305,31 @@ while True:
         time.sleep(3)
 
 ```
+So we go scheduling tasks with Cron, so the sensorreading will be automated.
+```console
+crontab -e
+```
+Select 1 (edit with nano)
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/sql12.png">
+
+Edit at the bottom of the file 
+
+```console
+# run script for every 5 minutes
+*/ * * * *  /home/pi/sql.py
+
+#run script after reboot
+@reboot python /home/pi/sql.pi &
+```
+save and exit the file
+Reboot the Raspberry pi
+```console
+sudo reboot
 ```
 
-## phpliteadmin
-http://192.168.0.1/Log/database/phpliteadmin.php
+## extensions is done
+Continuation of the installation
+[click here](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Instructions:-step-by-step#step-8-install-the-wifi-hotspot-pi-ap)
+link to phpliteadmin
+http://PI-IPadress/Log/database/phpliteadmin.php
