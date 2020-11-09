@@ -12,7 +12,7 @@
 * https://www.amazon.com/Newpowa-Solar-Polycrystalline-Module-System/dp/B0159PHIXW/ref=sr_1_1?dchild=1&fst=as%3Aoff&qid=1602755493&refinements=p_n
 * https://www.amazon.com/ML35-12-Battery-Mighty-Brand-Product/dp/B00K8V2VD0/ref=sr_1_2?dchild=1&fst=as%3Aoff&qid=1602761936&refinements=p
 * https://www.amazon.com/AmazonBasics-Type-C-USB-Male-Cable/dp/B01GGKYN0A
-
+* https://www.adafruit.com/product/381
 ## Pictures & Specs
 * https://www.raspberrypi.org/products/raspberry-pi-4-model-b/?resellerType=home
 * https://www.raspberrypi.org/products/raspberry-pi-4-model-b/specifications/?resellerType=home
