@@ -20,7 +20,8 @@ The hardware installation consists of:
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/raspberry-pi-motion-sensor-circuit.png">
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/settingPIR.png" width="300">
 
-## placing the external storage
+## connecting ds18b20 sensor
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/download.png" width="300">
 
 
 
