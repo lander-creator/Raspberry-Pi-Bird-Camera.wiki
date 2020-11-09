@@ -6,6 +6,7 @@ sudo apt-get install sqlite3
 ```
 Now create and enter your first database with the following command
 ```console
+cd
 sqlite3 templog.db
 ```
 
@@ -113,29 +114,131 @@ sudo a2dissite 000-default.conf
 ```
 After disabling the default website we can do a configuration test
 ```console
-sudo apt-get install sqlite3
+sudo apache2ctl configtest 
 ```
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/sql6.png">
+
+Now you can refresh your website and a personal message should pop up. 
 ```console
-sudo apt-get install sqlite3
+sudo systemctl restart apache2 
 ```
+You now have set up your first website in apache, congratulations 
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/sql7.png">
+
+## INSTALLING PHPLITEADMIN 
+Create a new folder named database in your website folder 
 ```console
-sudo apt-get install sqlite3
+sudo mkdir /var/www/Log/database
 ```
+Create a file named index.php in this folder 
 ```console
-sudo apt-get install sqlite3
+cd /var/www/Log/database
+sudo nano index.php
 ```
+Put the following lines in this text. 
 ```console
-sudo apt-get install sqlite3
+<?php phpinfo();?>
 ```
+Restart the apache service 
 ```console
-sudo apt-get install sqlite3
+sudo systemctl restart apache2 
 ```
+Go to the following address:
+“your_Pi_IP-Adress/database/index.php     
+This should look like this:
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/sql8.png">
+
+If you are seeing this, that means PHP is working.
+Now we are going to download and extract the files for PHPLiteAdmin.
+Go to the database directory ( /var/www.mywebsite/database/) 
+
 ```console
-sudo apt-get install sqlite3
+sudo wget https://bitbucket.org/phpliteadmin/public/downloads/phpLiteAdmin_v1-9-7-1.zip
+sudo unzip phpLiteAdmin_v1-9-7-1.zip
+sudo rm phpLiteAdmin_v1-9-7-1.zip  
 ```
+rename the phpliteadmin.config.sample.php to phpliteadmin.config.php 
 ```console
-sudo apt-get install sqlite3
+sudo cp phpliteadmin.config.sample.php phpliteadmin.config.php 
 ```
+Edit the phpliteadmin.config.sample.php file with your own password and change the name to your database name. 
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/sql9.png">
+
+Copy your existing database (templog.db) into the database folder
+```console
+cp /home/pi/templog.db /var/www/Log/database
+```
+Change the permissions for the folder 
+```console
+sudo chmod 777 database/
+sudo chmod 777 database/*
+sudo chown root:root database/
+sudo chown root:root database/*
+```
+Restart apache
+```console
+sudo systemctl restart apache2
+```
+Test if you can enter the database by surfing to the following adres: Ipadres_Raspberry_Pi/database/phpliteadmin.php 
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/sql10.png">
+
+You will notice that this does not work as it should, there should be an error 
+That is because the PHP link to sqlite is not installed, you can install this with the following command
+```console
+sudo apt-get install php-sqlite3 
+```
+When installed PHPliteAdmin should work and look like this: (default password = admin)
+
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/sql11.png">
+
+## CREATE YOUR OWN WEBSITE WITH SQL DATABASE 
+Copy the templog.db database to your main website folder. 
+```console
+cd
+cp templog.db /var/www/Log
+```
+Change the index.html file to index.php 
+```console
+sudo mv index.html index.php
+```
+Now edit the index.php file
+```console
+<?php
+        $db = new SQLite3("/var/www/Log/database/templog.db");
+        $res = $db->query('select * FROM dsreading');
+        echo '<table width="40%" border="1">';
+
+        echo '<td>nummer </td>';
+        echo '<td>temperatuur (°C) </td>';
+        echo '<td>datum </td>';
+        echo '<td>tijd </td>';
+        echo '<td>type sensor </td>';
+
+        while ($row = $res->fetchArray()) {
+                echo '<tr>';
+                echo "<td> {$row['id']} </td>";
+                echo "<td> {$row['temperature']} </td>";
+                echo "<td> {$row['currentdate']} </td>";
+                echo "<td> {$row['currenttime']} </td>";
+                echo "<td> {$row['device']} </td>";
+                echo '</tr>';
+}
+echo '</table>';
+?>
+
+```
+Restart the apache service 
+```console
+sudo systemctl restart apache2
+```
+Now surf to the ipadres of your raspberry and you see your values.
+
+Python program
 ```console
 import sqlite3
 import os
