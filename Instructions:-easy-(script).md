@@ -83,6 +83,6 @@ now you can add a local storage device.
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloudlocal2.png">
 
 ## Step 7
-To see the value logger go to: http://192.168.0.1/mywebsite.be/
+To see the value logger go to: http://192.168.0.1/Log/
 ## Step 8
 You're done!
