@@ -313,7 +313,11 @@ sudo chown www-data:www-data /var/www/html/owncloud/data
 sudo chmod 750 /var/www/html/owncloud/data
 cd
 ```
-## Step7: install the wifi hotspot (Pi-Ap)
+## Step 7
+In this step we go add a extension: temperature logger
+ 
+To see the value logger go to: http://192.168.0.1/mywebsite.be/
+## Step 8: install the wifi hotspot (Pi-Ap)
 To install the hotspot you need to copy this git repositry.
 ```console
 git clone https://github.com/f1linux/pi-ap
@@ -353,16 +357,16 @@ Press enter to make the hotspot.
 
 When the script is done the Rpi will reboot
 
-## Step 8: setup of Owncloud
+## Step 9: setup of Owncloud
 
 Now search for available WiFi networks and connect to the Raspberry Pi.
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/wifi.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/wifi1.png">
 
 
-Go to 192.168.0.1/owncloud, choose your username, passwordand database = SQLite and press finish setup
+Go to http://192.168.0.1/html/owncloud, choose your username, passwordand database = SQLite and press finish setup
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloud.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloud1.png">
 
 
 Go back to terminal:
@@ -384,7 +388,6 @@ go to settings and select storagelimit
 
 now you can add a local storage device.
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloudlocal2.png">
-
 
 You're done!
 
@@ -445,12 +448,12 @@ When the script is done the Rpi will reboot
 
 Now search for available WiFi networks and connect to the Raspberry Pi (default SSID: Rpi-WiFi, password: 123456789)
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/wifi.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/wifi1.png">
 
 ## Step 5
-Go to 192.168.0.1/owncloud, choose your username, passwordand database = SQLite and press finish setup
+Go to http://192.168.0.1/html/owncloud, choose your username, passwordand database = SQLite and press finish setup
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloud.png">
+<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloud1.png">
 
 ## Step 6
 Go back to terminal:
@@ -474,4 +477,6 @@ now you can add a local storage device.
 <img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/owncloudlocal2.png">
 
 ## Step 7
+To see the value logger go to: http://192.168.0.1/mywebsite.be/
+## Step 8
 You're done!
