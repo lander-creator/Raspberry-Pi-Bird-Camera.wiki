@@ -68,7 +68,9 @@ while True:
 we use file sharing and owncloud because you can easily view and download your videos via your hotspot. You can also add other users and choose who can and may serve what with the videos
 
 # Wifi network
-By using a WiFi hotspot, you can easily connect multiple devices to the raspberry Pi
+Using WiFi has the great advantage that you can hang your birdhouse and connect it from the ground to the Raspberry pi. This way you can watch and / or download the videos via WiFi. You can also go to the webpage of the temperature logger or phpliteadmin to see the temperature history.
+
+[installing the wifi hotspot](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Instructions:-step-by-step#step-8-install-the-wifi-hotspot-pi-ap)
 
 # Script
 To install the software you can choose either the "easy" or a step by step instruction.
