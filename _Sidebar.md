@@ -3,7 +3,7 @@
 * [Structure](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Structure)
   * [installing the camera module](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Structure#installing-the-camera-module)
   * [connect the pir sensor](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Structure#connect-the-pir-sensor)
-  * [placing the external storage](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Structure#placing-the-external-storage)
+  * [connecting-ds18b20-sensor](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Structure#connecting-ds18b20-sensor)
 * [Installation](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki#installation)
   * [Program](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#program)
   * [File sharing](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#file-sharing)
