@@ -38,3 +38,6 @@ By using a WiFi hotspot, you can easily connect multiple devices to the raspberr
 To install the software you can choose either the "Noob way" or a step by step instruction. The "Noob" way uses a bash script that automatically installs all remaining software. For example, you only have to make a few minor adjustments yourself via the command line (putty or Terminal). With the step by step instructions you will have to execute all commands yourself.
 
 [Click here to go to Script](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#script)
+
+## Script
+[Click here to go to used sources](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/used-sources)
