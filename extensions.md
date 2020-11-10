@@ -1,4 +1,6 @@
 # temperature logger
+The temperature is automatically measured with the ds18b20 sensor by the python program, then the values ​​are put in a database. You can then see these values ​​via a web page or via phpliteadmin.
+
 ## INSTALL SQLITE3 AND CREATE YOU FIRST DATABASE
 Install the sqlite3 software with the following command.
 ```console
