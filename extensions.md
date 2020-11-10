@@ -41,8 +41,6 @@ finally:
 
 ```
 
-<img src="https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/blob/main/images/sql2.png">
-
 ##  INSTALLING THE WEBSERVER 
 The first thing we need to do is install a webserver. For this we will use apache2 
 ```console
@@ -305,7 +303,7 @@ while True:
         time.sleep(3)
 
 ```
-So we go scheduling tasks with Cron, so the sensorreading will be automated.
+Now we go scheduling tasks with Cron, so the sensorreading will be automated.
 ```console
 crontab -e
 ```
@@ -331,5 +329,5 @@ sudo reboot
 ## extensions is done
 Continuation of the installation
 [click here](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Instructions:-step-by-step#step-8-install-the-wifi-hotspot-pi-ap)
-link to phpliteadmin
+* link to phpliteadmin
 http://PI-IPadress/Log/database/phpliteadmin.php
