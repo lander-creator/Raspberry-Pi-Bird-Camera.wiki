@@ -12,6 +12,7 @@
     * [Getting Started](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#getting-started)
     * [Instructions: step by step](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Instructions:-step-by-step)
     * [Instructions: easy (script)](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Instructions:-easy-(script))
+* [extensions](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/extensions)
 * [Used sources](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/used-sources)
   * [Tutorials](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/used-sources#tutorials)
   * [Where to buy?](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/used-sources#buy-links)
