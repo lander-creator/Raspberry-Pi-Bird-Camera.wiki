@@ -7,7 +7,7 @@
 * [Installation](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki#installation)
   * [Program](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#program)
   * [File sharing](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#file-sharing)
-  * [Wifi network](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation/_edit#wifi-network)
+  * [Wifi network](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#wifi-network)
   * [Script](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#script)
     * [Getting Started](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#getting-started)
     * [Instructions: step by step](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Instructions:-step-by-step)
