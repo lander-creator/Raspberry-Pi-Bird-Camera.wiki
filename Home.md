@@ -39,5 +39,5 @@ To install the software you can choose either the "Noob way" or a step by step i
 
 [Click here to go to Script](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/Installation#script)
 
-## Script
+## Used sources
 [Click here to go to used sources](https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/wiki/used-sources)
