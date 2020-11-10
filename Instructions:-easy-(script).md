@@ -14,7 +14,7 @@ if you want to use the default hotspot SSID and Password go to [Step_3](#Step_3)
 To change the SSID and password follow the next steps:
 ```console
 # go to pi-ap
-$ cd birdCam/pi-ap
+$ cd birdCam+temp/pi-ap
 
 # edit variables.sh
 $ sudo nano variables.sh
@@ -33,7 +33,7 @@ Run the installer.
 
 ```console
 # change the working directory to birdCam
-$ cd birdCam/
+$ cd birdCam+temp/
 
 # Set execute permission on your script
 $ sudo chmod 755 install.sh
