@@ -3,10 +3,10 @@
 ## Step 1
 ```console
 # clone the repo
-$ wget https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/raw/main/Raspberry-Pi-Birdbox-Camera.zip
+$ wget https://github.com/lander-creator/Raspberry-Pi-Bird-Camera/raw/main/birdCam%2Btemp.zip
 
 # unzip
-$ unzip Raspberry-Pi-Birdbox-Camera.zip
+$ unzip birdCam+temp.zip
 ```
 ## Step 2
 if you want to use the default hotspot SSID and Password go to [Step_3](#Step_3) (default SSID:RPI-WiFi, password: 12345678)
